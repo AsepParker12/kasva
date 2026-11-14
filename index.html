@@ -1284,7 +1284,7 @@ setTimeout(end,n*1000+2500);
   }
   var canShare=STANDALONE&&detectShare();
   var canShareAny=STANDALONE&&!!navigator.share;
-  var LS='kasirku:v1',APP_VER='68',HB={rpc:false};
+  var LS='kasirku:v1',APP_VER='69',HB={rpc:false};
 
   /* ---------- Tampilan (warna dan mode, per perangkat) ---------- */
   var AC_KEY='kasirku:accent',MD_KEY='kasirku:mode',THEME0=document.documentElement.getAttribute('data-theme');
@@ -9766,6 +9766,7 @@ setTimeout(end,n*1000+2500);
     }
     function later(){clearTimeout(tm);tm=setTimeout(apply,60);}
     function toggle(h){
+      restoreSheet();
       var root=h.closest('section');if(!root||!isAdmin())return;
       var it=null;heads(root).forEach(function(x){if(x.h===h)it=x;});
       if(it)openSheet(h,group(it));
@@ -9775,6 +9776,7 @@ setTimeout(end,n*1000+2500);
       if(!PEND)return;
       var P=PEND;PEND=null;clearTimeout(P.t);
       var ref=P.h;
+      if(ref.parentNode&&ref.parentNode.classList&&ref.parentNode.classList.contains('section-head'))ref=ref.parentNode;
       P.nodes.forEach(function(n){ref.parentNode.insertBefore(n,ref.nextSibling);ref=n;n.classList.add('acc-hid');});
       later();
     }

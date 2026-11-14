@@ -1,5 +1,9 @@
 # Catatan perubahan Kasva
 
+## v69
+
+- **Perbaikan sheet kosong di tab Akun**: bagian seperti Cadangan data, Akun kasir, dan Reset data tampil kosong saat dibuka untuk kedua kalinya. Penyebabnya, isi bagian dikembalikan ke tempat yang salah (masuk ke dalam judul bagian) setelah sheet ditutup. Sekarang isi dikembalikan ke posisi semula, dan membuka ulang dengan cepat pun aman. Berlaku untuk semua bagian berbentuk sheet di tab Akun, Produk, dan Laporan.
+
 ## v68
 
 - **Retur ke pemasok**: catat barang yang dikembalikan ke pemasok dari tab Pembelian → Retur. Stok berkurang otomatis, nilai retur mengurangi hutang ke pemasok, dan retur tercatat di riwayat.
