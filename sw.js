@@ -1,4 +1,4 @@
-const CACHE = 'kasva-v67';
+const CACHE = 'kasva-v68';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-512-maskable.png'];
 
 self.addEventListener('install', (e) => {

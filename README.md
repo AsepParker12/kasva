@@ -55,6 +55,7 @@ Aplikasi kasir (point of sale) berbasis web untuk toko kecil, warung, kafe, dan 
 
 ### Pembelian
 - Catat pembelian barang dari pemasok. Stok bertambah dan harga modal ikut diperbarui
+- **Retur ke pemasok**: catat barang yang dikembalikan ke pemasok. Stok berkurang otomatis dan hutang ke pemasok ikut berkurang sebesar nilai retur
 - Data **pemasok** dan **hutang ke pemasok**
 - **Daftar belanja** otomatis dari stok menipis
 - **Laporan stok**, termasuk produk yang paling cepat habis dan barang yang tidak laku 30 hari (modal tertahan)
@@ -78,6 +79,11 @@ Aplikasi kasir (point of sale) berbasis web untuk toko kecil, warung, kafe, dan 
 - Admin bisa menyetujui kasbon dan menambah stok dari layar Pantau (bisa dimatikan)
 - Transaksi kasir bisa ditahan saat Pantau terputus (opsional)
 
+### Banyak kasir (mode pusat)
+
+- Satu HP menjadi **pusat**, HP kasir lain menyambung ke pusat dan memakai data yang sama.
+- Aplikasi di HP pusat harus **selalu terbuka dan tersambung** selama mode ini dipakai. Karena masih terbatas, fitur ini **tidak disarankan** kecuali toko benar-benar membutuhkan beberapa HP kasir sekaligus — peringatan yang sama juga tampil di dalam aplikasi saat mode pusat dinyalakan.
+
 ### Akun dan keamanan
 - Peran **Admin dan Kasir**, login dengan password atau PIN
 - Admin menambah, mengubah, dan menonaktifkan akun kasir
@@ -85,6 +91,7 @@ Aplikasi kasir (point of sale) berbasis web untuk toko kecil, warung, kafe, dan 
 - **Kode pemulihan** kalau Admin lupa password
 - **Log aktivitas** (bisa dinyalakan)
 - Cadangan dan pemulihan data (file JSON), pengingat cadangan, dan reset data
+- **Cadangan terenkripsi** dengan password (AES-GCM) untuk file cadangan yang dibagikan ke luar perangkat, dan **indikator pemakaian penyimpanan** lokal di tab Akun
 
 ### Tampilan dan kenyamanan
 - 15 pilihan warna: terang dan gelap, serta mode malam otomatis
@@ -141,6 +148,9 @@ Untuk pemakaian di komputer:
 | `manifest.webmanifest` | Pengaturan PWA (nama, ikon, warna) |
 | `icon-192.png`, `icon-512.png`, `icon-512-maskable.png` | Ikon aplikasi |
 | `shot-narrow-1.png`, `shot-wide-1.png` | Tangkapan layar untuk halaman pemasangan |
+| `LICENSE` | Lisensi MIT |
+| `CHANGELOG.md` | Catatan perubahan tiap versi |
+| `scripts/check-release.py` | Pemeriksa rilis: versi `index.html` dan `sw.js` harus sama, manifest dan berkas PWA harus lengkap |
 
 ## Pengembangan
 
@@ -152,10 +162,20 @@ python3 -m http.server 8000
 
 Service worker hanya aktif lewat `localhost` atau HTTPS.
 
+Sebelum merilis versi baru, jalankan pemeriksa rilis. Nomor versi ditulis di dua tempat (`APP_VER` di `index.html` dan nama cache di `sw.js`) dan keduanya harus sama:
+
+```bash
+python3 scripts/check-release.py
+```
+
+## Lisensi
+
+MIT — lihat berkas [LICENSE](LICENSE).
+
 ## Batasan
 
 Kasva masih dalam tahap uji coba di toko.
 
 - Pencetakan lewat printer belum diuji dengan berbagai merek, jadi cek dulu dengan printer yang kamu pakai sebelum dijadikan andalan.
-- Sinkronisasi antar perangkat dan banyak kasir dalam satu data belum ada. Setiap perangkat punya data sendiri.
+- Di luar mode pusat, setiap perangkat punya data sendiri: tidak ada sinkronisasi otomatis antar perangkat. Mode pusat (lihat di atas) tersedia untuk banyak kasir, tetapi masih terbatas dan tidak disarankan.
 - Layar Pantau butuh internet saat pertama tersambung.
