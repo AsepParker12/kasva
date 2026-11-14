@@ -1,5 +1,9 @@
 # Catatan perubahan Kasva
 
+## Penomoran versi
+
+Mulai rilis ini, nomor versi yang tampil di aplikasi kembali ke **67** — biar *six seven*. Isinya tetap gabungan semua perubahan v68 dan v69 di bawah; yang berubah hanya nomornya.
+
 ## v69
 
 - **Perbaikan sheet kosong di tab Akun**: bagian seperti Cadangan data, Akun kasir, dan Reset data tampil kosong saat dibuka untuk kedua kalinya. Penyebabnya, isi bagian dikembalikan ke tempat yang salah (masuk ke dalam judul bagian) setelah sheet ditutup. Sekarang isi dikembalikan ke posisi semula, dan membuka ulang dengan cepat pun aman. Berlaku untuk semua bagian berbentuk sheet di tab Akun, Produk, dan Laporan.
