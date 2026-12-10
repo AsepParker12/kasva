@@ -10175,7 +10175,7 @@ if(T){
   var t=0,b=0,h=window.innerHeight;
   try{
    var tp=document.querySelector('.top');
-   if(tp){var cs=getComputedStyle(tp);if(cs.position==='sticky'||cs.position==='fixed'){t=Math.max(0,Math.round(tp.getBoundingClientRect().bottom));}}
+   if(tp){var cs=getComputedStyle(tp);if(cs.position==='sticky'||cs.position==='fixed'){var tr0=tp.getBoundingClientRect();/* di layar lebar .top jadi sidebar kiri, bukan header */if(tr0.width>window.innerWidth/2)t=Math.max(0,Math.round(tr0.bottom));}}
    var nv=document.getElementById('botNav');
    if(nv&&getComputedStyle(nv).display!=='none'){var nr=nv.getBoundingClientRect();if(nr.height>0)b=Math.max(0,Math.round(h-nr.top));}
    var cb=document.querySelector('.cartbar');
